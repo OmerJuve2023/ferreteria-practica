@@ -1,7 +1,9 @@
 package ferreteria.service;
 
 import java.util.*;
+import java.util.function.Function;
 
+import ferreteria.data.Datos;
 import ferreteria.model.*;
 
 public class CatalogoService {
@@ -9,8 +11,12 @@ public class CatalogoService {
     // Ejercicio 1: El proveedor entrega el catálogo como texto "codigo;nombre;precio;stock". Conviértelo en objetos.
     // Usa los ejercicios: -
     public List<Producto> cargar() {
-        // TODO ejercicio 1
-        throw new UnsupportedOperationException("falta el ejercicio 1");
+        Function<String[], Producto> create = c -> new Producto(
+                c[0], c[1], Double.parseDouble(c[2]), Integer.parseInt(c[3]));
+        return Datos.CATALOGO.stream()
+                .map(l -> l.split(";"))
+                .map(create)
+                .toList();
     }
 
     // Ejercicio 2: Para buscar rápido, indexa el catálogo por código (TreeMap).
