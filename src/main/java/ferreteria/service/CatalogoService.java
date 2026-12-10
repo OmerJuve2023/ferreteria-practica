@@ -2,6 +2,7 @@ package ferreteria.service;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import ferreteria.data.Datos;
 import ferreteria.model.*;
@@ -22,8 +23,9 @@ public class CatalogoService {
     // Ejercicio 2: Para buscar rápido, indexa el catálogo por código (TreeMap).
     // Usa los ejercicios: 1
     public Map<String, Producto> indice() {
-        // TODO ejercicio 2
-        throw new UnsupportedOperationException("falta el ejercicio 2");
+        return cargar().stream().collect(Collectors.toMap(
+                Producto::codigo, Function.identity(), (a, b) -> a, TreeMap::new
+        ));
     }
 
     // Ejercicio 3: Busca un producto sin devolver null.
