@@ -31,7 +31,6 @@ public class CatalogoService {
     // Ejercicio 3: Busca un producto sin devolver null.
     // Usa los ejercicios: 2
     public Optional<Producto> buscar(String codigo) {
-        // TODO ejercicio 3
-        throw new UnsupportedOperationException("falta el ejercicio 3");
+        return Optional.ofNullable(indice().get(codigo));
     }
 }
