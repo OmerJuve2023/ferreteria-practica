@@ -1,0 +1,29 @@
+package ferreteria.service;
+
+import java.util.*;
+
+import ferreteria.model.*;
+
+public class CatalogoService {
+
+    // Ejercicio 1: El proveedor entrega el catálogo como texto "codigo;nombre;precio;stock". Conviértelo en objetos.
+    // Usa los ejercicios: -
+    public List<Producto> cargar() {
+        // TODO ejercicio 1
+        throw new UnsupportedOperationException("falta el ejercicio 1");
+    }
+
+    // Ejercicio 2: Para buscar rápido, indexa el catálogo por código (TreeMap).
+    // Usa los ejercicios: 1
+    public Map<String, Producto> indice() {
+        // TODO ejercicio 2
+        throw new UnsupportedOperationException("falta el ejercicio 2");
+    }
+
+    // Ejercicio 3: Busca un producto sin devolver null.
+    // Usa los ejercicios: 2
+    public Optional<Producto> buscar(String codigo) {
+        // TODO ejercicio 3
+        throw new UnsupportedOperationException("falta el ejercicio 3");
+    }
+}
